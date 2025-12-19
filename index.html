@@ -1,13 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+    <title>JsonTask</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 </head>
+
 <body>
-    
-    <script src="./script.js"></script>
+<div class="container">
+  <div class="row">
+    <div class="col-lg-1 offset-lg-6 mt-2">
+      <button class="btn btn-primary" onclick="getAPIData()">Call the API</button>
+    </div>
+  </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">S.No</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">In Stock</th>
+                    <th scope="col">SKU</th>
+                    <th scope="col">Image</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody">
+                  
+                </tbody>
+              </table>    
+              
+              <nav aria-label="Page navigation example">
+                <ul class="pagination" id="pagination-ul">
+                  
+                </ul>
+              </nav>
+        </div>
+    </div>
+</div>
+
+<script src="./script.js"></script>
 </body>
+
 </html>
