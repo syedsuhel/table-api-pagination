@@ -9,7 +9,7 @@ xhttp.onreadystatechange=function(){
     }
 }
 
-function getAPIdata(){
+function getAPIData(){
     xhttp.open("GET","https://dummyjson.com/products", true);
     xhttp.send();
 }
