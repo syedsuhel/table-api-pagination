@@ -1,15 +1,55 @@
-var xhttp= new XMLHttpRequest();
+function populateTable(data) {
+    tableBody.innerHTML = "";
+    for (i = 0; i < data.length; i++) {
+        var tr =document.createElement("tr");
+        var td1=document.createElement("td");
+        var td2=document.createElement("td");
+        var td3=document.createElement("td");
+        var td4=document.createElement("td");
+        var td5=document.createElement("td");
+        var td6=document.createElement("td");
+        var td7=document.createElement("td");
+        var td8=document.createElement("td");
+        var img=document.createElement("img");
+        td8.appendChild(img)
 
-xhttp.onreadystatechange=function(){
+        td1.innerText = data[i].id;
+        td2.innerText = data[i].title;
+        td3.innerText = data[i].description;
+        td4.innerText = data[i].category;
+        td5.innerText = data[i].price;
+        td6.innerText = data[i].stock;
+        td7.innerText = data[i].sku;
+        img.setAttribute("src", data[i].images[0]);
+        img.style.height="6.25rem";
+
+        tr.appendChild(td1)
+        tr.appendChild(td2)
+        tr.appendChild(td3)
+        tr.appendChild(td4)
+        tr.appendChild(td5)
+        tr.appendChild(td6)
+        tr.appendChild(td7)
+        tr.appendChild(td8)
+        tableBody.appendChild(tr)
+
+    }
+
+}
+var xhttp = new XMLHttpRequest();
+
+xhttp.onreadystatechange = function () {
     if (this.readyState == 4 && this.status == 200) {
         var responseText = xhttp.responseText;
         var jsonRes = JSON.parse(responseText);
         console.log(jsonRes);
-        
+        populateTable(jsonRes.products)
+
     }
 }
 
-function getAPIData(){
-    xhttp.open("GET","https://dummyjson.com/products", true);
+function getAPIData() {
+    // JSON data get from DUMMYJSON.com Not From Json File
+    xhttp.open("GET", "https://dummyjson.com/products", true);
     xhttp.send();
 }
