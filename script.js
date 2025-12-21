@@ -40,16 +40,17 @@ function populateTable(data) {
 function paginate(num) {
     document.querySelector("#pagination-ul").innerHTML="";
     for (i = 0; i < num; i++) {
-        var li=document.createElement("li")
-        li.setAttribute("class","page-item")
+        var li=document.createElement("li");
+        var div=document.createElement("div");
+        li.setAttribute("class","page-item");
         div.setAttribute("onclick","getAPIData("+parseInt((i))+")");
         div.setAttribute("class","page-link");
         div.innerHTML=i+1;
-        li.appendChild(div)
+        li.appendChild(div);
         document.querySelector("#pagination-ul").appendChild(li);
     }
     
-}
+};
 
 var xhttp = new XMLHttpRequest();
 
@@ -59,7 +60,8 @@ xhttp.onreadystatechange = function () {
         var jsonRes = JSON.parse(responseText);
         console.log(jsonRes);
         populateTable(jsonRes.products)
-        paginate(page)
+        var pages=Math.ceil(jsonRes.total/jsonRes.limit);
+        paginate(pages)
 
     }
 }
