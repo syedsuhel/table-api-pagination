@@ -35,7 +35,22 @@ function populateTable(data) {
 
     }
 
+};
+
+function paginate(num) {
+    document.querySelector("#pagination-ul").innerHTML="";
+    for (i = 0; i < num; i++) {
+        var li=document.createElement("li")
+        li.setAttribute("class","page-item")
+        div.setAttribute("onclick","getAPIData("+parseInt((i))+")");
+        div.setAttribute("class","page-link");
+        div.innerHTML=i+1;
+        li.appendChild(div)
+        document.querySelector("#pagination-ul").appendChild(li);
+    }
+    
 }
+
 var xhttp = new XMLHttpRequest();
 
 xhttp.onreadystatechange = function () {
@@ -44,12 +59,13 @@ xhttp.onreadystatechange = function () {
         var jsonRes = JSON.parse(responseText);
         console.log(jsonRes);
         populateTable(jsonRes.products)
+        paginate(page)
 
     }
 }
 
-function getAPIData() {
+function getAPIData(skipNum=0) {
     // JSON data get from DUMMYJSON.com Not From Json File
-    xhttp.open("GET", "https://dummyjson.com/products", true);
+    xhttp.open("GET", "https://dummyjson.com/products?skip="+skipNum*30, true);
     xhttp.send();
 }
